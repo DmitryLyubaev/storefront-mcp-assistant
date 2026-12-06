@@ -1,0 +1,12 @@
+node_modules/
+.next/
+.next-playwright/
+next-env.d.ts
+*.tsbuildinfo
+.env*
+.data/
+playwright-report/
+test-results/
+playwright/.cache/
+.superpowers/
+*.log
