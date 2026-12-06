@@ -22,6 +22,19 @@ Open [the storefront](http://127.0.0.1:3000). The server listens on loopback. A 
 
 Run `npm run demo` for the same sequence in a headed Playwright browser with a fresh database.
 
+## Optional TensorPass catalogue
+
+The scripted storefront is the default. To enable the TensorPass panel for a local run, start the server from PowerShell with the flag set.
+
+```powershell
+$env:STOREFRONT_TENSORPASS = '1'
+npm run dev
+```
+
+Choose **Search with TensorPass**. The panel loads the TensorPass client on demand and connects to AI Wallet. The catalogue cards use the tool's product data. The same-origin `/api/mcp/catalogue` endpoint registers only `search_catalogue`. The browser's tool client omits shopper cookies. The scripted storefront continues to handle cart actions.
+
+Stop the server and clear the flag with `Remove-Item Env:STOREFRONT_TENSORPASS` to restore the default startup.
+
 ## MCP contract
 
 | Tool | Input | Result |
@@ -37,14 +50,17 @@ The browser gets an opaque shopper session in an HTTP-only, SameSite cookie. A p
 npm run typecheck
 npm run build
 npm test
+npm run test:tensorpass
 ```
 
 Playwright starts a local server with a new SQLite file. Browser tests use the storefront, while MCP tests use the official SDK client against the same HTTP endpoint.
 The search, confirmation and retry sequence was also checked against the production build at both viewport sizes.
+
+The TensorPass suite builds the production app and uses `McpToolSource` against the enabled route for discovery and search. Its browser tests use a scripted provider with the real MCP tool client and exercise panel layout at both viewport sizes without connecting a real wallet.
 
 | Browser | Viewport | Environment |
 | --- | --- | --- |
 | Playwright Chromium 159.0.8154.6 | 1440 × 900 | Windows 10 Pro x64, desktop viewport |
 | Playwright Chromium 159.0.8154.6 | 390 × 844 | Same Windows host, mobile viewport with touch emulation |
 
-Device coverage is limited to the Windows host and Playwright viewports. Wallet integration and live wallet testing are deferred.
+Device coverage is limited to the Windows host and Playwright viewports. Live wallet sign-in and physical device testing are deferred.

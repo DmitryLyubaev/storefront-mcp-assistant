@@ -2,12 +2,11 @@
 
 import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
-import type { Cart, ChatResult, Decision, DecisionResult, Product, Proposal } from '@/lib/contracts';
+import type { Cart, ChatResult, Decision, DecisionResult, Proposal } from '@/lib/contracts';
+import { formatPrice, ProductMatches } from './catalogue-matches';
 
 const example = 'Find a mug under $30';
 const emptyCart: Cart = { items: [], itemCount: 0, subtotalCents: 0 };
-const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'AUD' });
-const formatPrice = (cents: number) => money.format(cents / 100);
 
 type Entry =
   | { kind: 'shopper'; text: string }
@@ -203,33 +202,6 @@ export function Storefront() {
         <div className="subtotal"><span>Subtotal</span><strong>{formatPrice(cart.subtotalCents)}</strong></div>
       </section>
     </div>
-  );
-}
-
-function ProductMatches({ products, disabled, onSelect }: {
-  products: Product[];
-  disabled: boolean;
-  onSelect: (product: Product) => void;
-}) {
-  if (products.length === 0) return <p className="assistant-message">No in-stock products matched that search.</p>;
-
-  return (
-    <ul className="matches" aria-label="Catalogue matches">
-      {products.map((product) => (
-        <li className="product" key={product.productId}>
-          <div>
-            <strong>{product.name}</strong>
-            <div className="product-facts">
-              <span>{formatPrice(product.priceCents)}</span>
-              <span className="stock">{product.stock} in stock</span>
-            </div>
-          </div>
-          <button className="secondary-button" type="button" disabled={disabled} onClick={() => onSelect(product)}>
-            Ask to add
-          </button>
-        </li>
-      ))}
-    </ul>
   );
 }
 

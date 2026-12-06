@@ -58,6 +58,10 @@ test('search exposes real product data and excludes sold-out and at-ceiling matc
   }
 });
 
+test('keeps the TensorPass catalogue endpoint disabled by default', async ({ request }) => {
+  expect((await request.post('/api/mcp/catalogue', { data: {} })).status()).toBe(404);
+});
+
 test('direct writes with a pending or cancelled action leave the cart empty', async ({ baseURL, request }) => {
   const actionId = await propose(request, baseURL!);
   const client = await connect(baseURL!, request);

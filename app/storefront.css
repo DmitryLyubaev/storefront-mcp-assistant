@@ -94,6 +94,15 @@ h1 { font: 400 clamp(44px, 6vw, 76px)/.98 Georgia, serif; letter-spacing: -.065e
 .subtotal strong, .confirmation-details > strong, .cart-line > strong, .receipt-details > strong { white-space: nowrap; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
+.tensorpass-launcher { margin-bottom: 16px; }
+.tensorpass-panel { max-width: 700px; margin-top: 10px; }
+.tensorpass-heading { justify-content: space-between; }
+.tensorpass-connect { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 14px 20px; }
+.tensorpass-results { display: grid; gap: 12px; max-height: 340px; overflow-y: auto; }
+.tensorpass-results:not(:empty) { padding: 14px 20px; }
+.tensorpass-turn { display: grid; justify-items: start; gap: 8px; min-width: 0; }
+.tensorpass-turn .shopper-message { justify-self: end; }
+
 @media (max-width: 720px) {
   .shell { padding: 0 17px 30px; }
   .topbar { min-height: 60px; }
@@ -105,4 +114,5 @@ h1 { font: 400 clamp(44px, 6vw, 76px)/.98 Georgia, serif; letter-spacing: -.065e
   .composer { padding: 12px 14px; gap: 7px; }
   .composer .primary { padding-inline: 12px; }
   .empty-state { padding: 23px 14px; }
+  .tensorpass-connect, .tensorpass-results:not(:empty) { padding-inline: 14px; }
 }

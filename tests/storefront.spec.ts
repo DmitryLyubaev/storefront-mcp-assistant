@@ -3,6 +3,7 @@ import type { Page } from '@playwright/test';
 
 async function searchAndPropose(page: Page) {
   await page.goto('/');
+  await expect(page.getByRole('button', { name: 'Search with TensorPass' })).toHaveCount(0);
   await page.getByRole('button', { name: 'Find a mug under $30' }).click();
 
   const match = page.getByRole('list', { name: 'Catalogue matches' });

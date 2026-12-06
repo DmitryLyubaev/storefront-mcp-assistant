@@ -4,7 +4,7 @@ import { addApprovedItem, searchCatalogue } from './database';
 import { requireShopper } from './http';
 import { StorefrontError } from './storefront-error';
 
-export const mcpHandler = createMcpHandler(({ requestInfo }) => {
+function createCatalogueServer() {
   const server = new McpServer({ name: 'fernline-storefront', version: '0.1.0' });
 
   server.registerTool('search_catalogue', {
@@ -17,6 +17,13 @@ export const mcpHandler = createMcpHandler(({ requestInfo }) => {
     return { structuredContent: result, content: [{ type: 'text', text: JSON.stringify(result) }] };
   });
 
+  return server;
+}
+
+export const catalogueMcpHandler = createMcpHandler(createCatalogueServer);
+
+export const mcpHandler = createMcpHandler(({ requestInfo }) => {
+  const server = createCatalogueServer();
   server.registerTool('add_to_cart', {
     description: 'Add one item using an action ID already confirmed by the current shopper.',
     inputSchema: writeInputSchema,
